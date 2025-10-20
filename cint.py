@@ -56,8 +56,8 @@ class WrappedCint:
     def __mod__(self, other):
         return self.__stronger_type(other)(self.value % calc(other))
 
-    def __rmod__(self, other):
-        return self.__stronger_type(other)(calc(other) % self.value)
+    def __mod__(self, other):
+        return self.__stronger_type(other)(self.value % calc(other))
 
     def __eq__(self, other):
         return self.value == calc(other)
