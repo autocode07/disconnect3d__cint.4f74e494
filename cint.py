@@ -18,8 +18,6 @@ class WrappedCint:
     def __stronger_type(cls, other):
         if isinstance(other, int):
             return cls
-        elif not isinstance(other, INTS):
-            raise ValueError("Cannot perform arithmetic operations between %s and %s" % (cls, type(other)))
 
         other = other.__class__
 
