@@ -41,9 +41,6 @@ class WrappedCint:
 
     __rmul__ = __mul__
 
-    def __pow__(self, other):
-        return self.__stronger_type(other)(self.value ** calc(other))
-
     def __rpow__(self, other):
         return self.__stronger_type(other)(calc(other) ** self.value)
 
@@ -68,9 +65,6 @@ class WrappedCint:
     def __lt__(self, other):
         return self.value < self.__stronger_type(other)(other).value
 
-    def __ge__(self, other):
-        return self.value >= self.__stronger_type(other)(other).value
-
     def __le__(self, other):
         return self.value <= self.__stronger_type(other)(other).value
 
@@ -88,9 +82,6 @@ class WrappedCint:
 
     def __and__(self, other):
         return self.__stronger_type(other)(self.value & calc(other))
-
-    def __rand__(self, other):
-        return self.__stronger_type(other)(calc(other) & self.value)
 
     def __or__(self, other):
         return self.__stronger_type(other)(self.value | calc(other))
@@ -127,13 +118,7 @@ class WrappedCint:
     def __str__(self):
         return str(self.value)
 
-    def __repr__(self):
-        return '{}({})'.format(self.__class__.__name__, self.value)
-
     __index__ = __int__  # make indexing work
-
-    def __iadd__(self, other):
-        return self.__class__(self.value + calc(other))
 
     def __isub__(self, other):
         return self.__class__(self.value - calc(other))
@@ -158,9 +143,6 @@ class WrappedCint:
 
     def __ixor__(self, other):
         return self.__class__(self.value ^ calc(other))
-
-    def __iand__(self, other):
-        return self.__class__(self.value & calc(other))
 
     def __ior__(self, other):
         return self.__class__(self.value | calc(other))
