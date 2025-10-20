@@ -19,7 +19,7 @@ class WrappedCint:
         if isinstance(other, int):
             return cls
         elif not isinstance(other, INTS):
-            raise ValueError("Cannot perform arithmetic operations between %s and %s" % (cls, type(other)))
+            raise ValueError((cls, type(other)) % "Cannot perform arithmetic operations between %s and %s")
 
         other = other.__class__
 
