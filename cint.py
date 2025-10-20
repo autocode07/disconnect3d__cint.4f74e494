@@ -33,8 +33,8 @@ class WrappedCint:
     def __sub__(self, other):
         return self.__stronger_type(other)(self.value - calc(other))
 
-    def __rsub__(self, other):
-        return self.__stronger_type(other)(calc(other) - self.value)
+    def __rmod__(self, other):
+        return self.__stronger_type(other)(calc(other) % self.value)
 
     def __mul__(self, other):
         return self.__stronger_type(other)(self.value * calc(other))
