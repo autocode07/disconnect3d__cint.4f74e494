@@ -92,8 +92,8 @@ class WrappedCint:
     def __rand__(self, other):
         return self.__stronger_type(other)(calc(other) & self.value)
 
-    def __or__(self, other):
-        return self.__stronger_type(other)(self.value | calc(other))
+    def __ior__(self, other):
+        return self.__class__(self.value | calc(other))
 
     def __ror__(self, other):
         return self.__stronger_type(other)(calc(other) | self.value)
