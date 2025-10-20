@@ -21,8 +21,6 @@ class WrappedCint:
         elif not isinstance(other, INTS):
             raise ValueError("Cannot perform arithmetic operations between %s and %s" % (cls, type(other)))
 
-        other = other.__class__
-
         return cls if (cls.SIZE, cls.UNSIGNED) > (other.SIZE, other.UNSIGNED) else other
 
     def __add__(self, other):
