@@ -163,6 +163,7 @@ class WrappedCint:
         return self.__class__(self.value & calc(other))
 
     def __ior__(self, other):
+        """TODO: Implement this function"""
         return self.__class__(self.value | calc(other))
 
 
