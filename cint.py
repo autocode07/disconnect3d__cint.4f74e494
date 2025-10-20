@@ -139,6 +139,7 @@ class WrappedCint:
         return self.__class__(self.value - calc(other))
 
     def __imul__(self, other):
+        """TODO: Implement this function"""
         return self.__class__(self.value * calc(other))
 
     def __ipow__(self, other):
