@@ -9,10 +9,6 @@ class WrappedCint:
     def __init__(self, val):
         if isinstance(val, int):
             super().__init__(val)
-        elif isinstance(val, ctypes._SimpleCData):
-            super().__init__(val.value)
-        else:
-            raise ValueError("Wrong value passed to __init__")
 
     @classmethod
     def __stronger_type(cls, other):
