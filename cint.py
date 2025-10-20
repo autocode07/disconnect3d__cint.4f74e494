@@ -192,6 +192,7 @@ class I8(WrappedCint, ctypes.c_int8):
     UNSIGNED = False
     CTYPEDEF = 'int8_t'
     SIZE = 1
+    SIZE = 1
 
 
 class I16(WrappedCint, ctypes.c_int16):
